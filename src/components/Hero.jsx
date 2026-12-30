@@ -4,7 +4,7 @@ import { TypeAnimation } from 'react-type-animation';
 
 const Hero = () => {
     return (
-        <section id="home" className="min-h-screen flex items-center pt-24 pb-12">
+        <section id="home" className="min-h-screen flex items-center pt-16">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
                 <div className="flex flex-col md:flex-row items-center justify-between gap-12">
 
@@ -19,22 +19,25 @@ const Hero = () => {
                             transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
                             className="relative w-64 h-64 md:w-80 md:h-80"
                         >
+                            {/* Soft glowing animation behind */}
                             <motion.div
                                 animate={{ rotate: 360 }}
                                 transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
                                 className="absolute inset-0 rounded-full bg-gradient-to-tr from-accent via-purple-500 to-blue-400 blur-lg opacity-70"
                             />
 
+                            {/* Solid rotating gradient border */}
                             <motion.div
                                 animate={{ rotate: -360 }}
                                 transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
                                 className="absolute inset-0 rounded-full bg-gradient-to-tr from-blue-400 via-purple-500 to-accent"
                             />
 
+                            {/* Image container inner mask */}
                             <div className="absolute inset-1.5 md:inset-2 rounded-full overflow-hidden border border-white/20 bg-white/5 backdrop-blur-xl z-10 shadow-[0_0_60px_rgba(59,130,246,0.2)]">
                                 <img
                                     src="/pavan.jpeg"
-                                    alt="Pavan Kumar K"
+                                    alt="Pavan kumar k"
                                     className="object-cover w-full h-full hover:scale-110 transition-transform duration-500 opacity-90"
                                 />
                             </div>
@@ -47,13 +50,8 @@ const Hero = () => {
                         transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
                         className="md:w-1/2 text-center md:text-left order-1 md:order-2"
                     >
-                        <div className="inline-flex items-center gap-2 rounded-full border border-blue-400/30 bg-blue-500/10 px-4 py-2 text-sm font-medium text-blue-200 mb-6 backdrop-blur-sm">
-                            <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-                            Available for opportunities
-                        </div>
-
                         <h2 className="text-slate-400 font-medium text-xl mb-2 tracking-wide">
-                            Hi, I&apos;m
+                            Hello, it&apos;s me
                         </h2>
                         <motion.h1
                             initial={{ opacity: 0, y: 30 }}
@@ -61,7 +59,7 @@ const Hero = () => {
                             transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
                             className="hero-name text-5xl md:text-7xl font-bold text-white mb-4 leading-tight tracking-tight"
                         >
-                            Pavan Kumar K
+                            Pavan kumar k
                         </motion.h1>
                         <motion.div
                             initial={{ opacity: 0, y: 30 }}
@@ -69,17 +67,15 @@ const Hero = () => {
                             transition={{ duration: 0.8, ease: "easeOut", delay: 0.4 }}
                             className="text-2xl md:text-3xl font-semibold text-slate-300 mb-8"
                         >
-                            I build{' '}
+                            And I&apos;m a{' '}
                             <span className="text-gradient">
                                 <TypeAnimation
                                     sequence={[
-                                        'Software Experiences',
+                                        'Software Developer',
                                         2000,
-                                        'Web Applications',
+                                        'Web Developer',
                                         2000,
-                                        'React Interfaces',
-                                        2000,
-                                        'AI-Driven Solutions',
+                                        'React Developer',
                                         2000,
                                     ]}
                                     wrapper="span"
@@ -90,14 +86,14 @@ const Hero = () => {
                         </motion.div>
                         <div className="text-slate-300 mb-8 max-w-lg mx-auto md:mx-0 space-y-4">
                             <p className="text-lg md:text-xl font-medium text-white leading-snug">
-                                Building scalable digital products with thoughtful design and clean engineering.
+                                Building Scalable, Intelligent Applications.
                             </p>
                             <p className="text-base md:text-lg leading-relaxed">
-                                I specialize in creating seamless web experiences and impactful software products that blend <span className="text-blue-400 font-medium">modern front-end development</span> with smart, AI-aware problem solving.
+                                I specialize in crafting seamless web experiences and high-performance software. My goal is to create impactful solutions that are <span className="text-blue-400 font-medium">driven by code and powered by AI</span>.
                             </p>
                         </div>
 
-                        <div className="flex flex-wrap gap-4 justify-center md:justify-start mt-8">
+                        <div className="flex flex-col sm:flex-row items-center gap-6 justify-center md:justify-start mt-8">
                             <motion.a
                                 whileHover={{ scale: 1.05 }}
                                 whileTap={{ scale: 0.95 }}

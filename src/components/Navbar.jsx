@@ -51,10 +51,10 @@ const Navbar = () => {
                     <div className="flex-shrink-0">
                         <a href="#home" onClick={(e) => handleScroll(e, '#home')} className="flex items-center gap-3 group">
                             <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-500 to-purple-500 flex items-center justify-center font-black text-white text-lg tracking-normal border border-white/20 shadow-md group-hover:shadow-[0_0_20px_rgba(59,130,246,0.4)] transition-all duration-300">
-                                PK
+                               PKK
                             </div>
                             <span className="text-xl font-extrabold text-white tracking-widest uppercase group-hover:text-blue-400 transition-colors duration-300">
-                                Pavan Kumar K
+                                Pavan kumar k
                             </span>
                         </a>
                     </div>
@@ -81,6 +81,10 @@ const Navbar = () => {
                         <button
                             onClick={() => setIsOpen(!isOpen)}
                             className="text-slate-300 hover:text-white focus:outline-none"
+                            type="button"
+                            aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                            aria-expanded={isOpen}
+                            aria-controls="mobile-navigation"
                         >
                             {isOpen ? <FiX size={24} /> : <FiMenu size={24} />}
                         </button>
@@ -90,7 +94,7 @@ const Navbar = () => {
 
             {/* Mobile Menu */}
             {isOpen && (
-                <div className="md:hidden bg-[#0f172a]/95 backdrop-blur-lg border-b border-white/10 shadow-lg">
+                <div id="mobile-navigation" className="md:hidden bg-[#0f172a]/95 backdrop-blur-lg border-b border-white/10 shadow-lg">
                     <div className="px-4 pt-2 pb-4 space-y-2 sm:px-6">
                         {links.map((link) => {
                             const isActive = activeSection === link.href.substring(1);

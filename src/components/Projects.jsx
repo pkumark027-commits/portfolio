@@ -49,7 +49,7 @@ const Projects = () => {
                 "Optimizing the React frontend to handle state efficiently when filtering through large volumes of tickets.",
                 "Creating a completely responsive and accessible dashboard experience across all device sizes."
             ],
-
+            githubUrl: "https://github.com/pkumark027-commits/helpdesk-system",
             demoUrl: "https://smart-helpdesk-system.vercel.app/"
         },
         {
@@ -75,8 +75,7 @@ const Projects = () => {
                 "Translating complex machine learning outputs into easily understandable UI components for end-users.",
                 "Deploying heavy PyTorch/Transformer models in a lightweight Flask environment."
             ],
-            
-            demoUrl: "https://cyberbullying-detection-ttjv.onrender.com/"
+            githubUrl: "https://github.com/pkumark027-commits/cyberbulling-detection",
         },
         {
             title: "Personal Portfolio Website",
@@ -125,8 +124,7 @@ const Projects = () => {
                 "Managing complex responsive layouts where bold, oversized typography could easily break the container boundaries.",
                 "Structuring the application to allow for easy future integration with a real backend payment processor."
             ],
-           
-            demoUrl: "https://v0-ak-e-commerce.vercel.app/"
+            githubUrl: "https://github.com/pkumark027-commits/e-cart",
         }
     ];
 
@@ -155,8 +153,7 @@ const Projects = () => {
                             whileInView={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.5, delay: index * 0.1 }}
                             viewport={{ once: true, margin: "-50px" }}
-                            className="group cursor-pointer"
-                            onClick={() => setSelectedProject(project)}
+                            className="group"
                         >
                             {/* Modified the hover effect here: Removed the aggressive glowing div and added subtle card transitions */}
                             <div className="glass-card relative h-full rounded-3xl p-8 flex flex-col justify-between border border-white/10 bg-slate-900/40 backdrop-blur-md overflow-hidden hover:bg-slate-800/60 hover:-translate-y-2 hover:shadow-[0_10px_40px_-15px_rgba(59,130,246,0.3)] hover:border-blue-500/30 transition-all duration-300 z-10">
@@ -221,6 +218,9 @@ const Projects = () => {
                             animate={{ opacity: 1 }}
                             exit={{ opacity: 0 }}
                             className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+                            role="dialog"
+                            aria-modal="true"
+                            aria-labelledby="project-modal-title"
                         >
                             <div 
                                 className="absolute inset-0 bg-black/60 backdrop-blur-md"
@@ -236,7 +236,7 @@ const Projects = () => {
                             >
                                 {/* Modal Header */}
                                 <div className="p-6 border-b border-white/10 flex justify-between items-start bg-slate-900/80 backdrop-blur-md sticky top-0 z-10">
-                                    <h3 className="text-2xl md:text-3xl font-bold text-white bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-400 pr-8">
+                                    <h3 id="project-modal-title" className="text-2xl md:text-3xl font-bold text-white bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-400 pr-8">
                                         {selectedProject.title}
                                     </h3>
                                     <button 

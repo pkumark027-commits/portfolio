@@ -6,11 +6,16 @@ import emailjs from '@emailjs/browser';
 const Contact = () => {
     const form = useRef();
     const [isSent, setIsSent] = useState(false);
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [sendError, setSendError] = useState('');
 
     const sendEmail = (e) => {
         e.preventDefault();
+        if (isSubmitting) return;
 
-        // Note: You will need to replace these with your actual EmailJS credentials
+        setIsSubmitting(true);
+        setSendError('');
+        setIsSent(false);
         emailjs
             .sendForm('service_7ss9isj', 'template_mhv1ibk', form.current, {
                 publicKey: '3uJohW77wHAGnlcps',
@@ -19,6 +24,7 @@ const Contact = () => {
                 () => {
                     setIsSent(true);
                     form.current.reset();
+                    setIsSubmitting(false);
 
                     // Hide the success message after 5 seconds
                     setTimeout(() => {
@@ -26,8 +32,9 @@ const Contact = () => {
                     }, 5000);
                 },
                 (error) => {
-                    alert('Failed to send the message, please try again.');
-                    console.log('FAILED...', error.text);
+                    setSendError('Failed to send the message. Please try again.');
+                    setIsSubmitting(false);
+                    console.error('EmailJS send failed:', error);
                 },
             );
     };
@@ -56,9 +63,9 @@ const Contact = () => {
                         viewport={{ once: false, margin: "-100px" }}
                         className="lg:w-1/3"
                     >
-                        <h3 className="text-3xl font-bold text-white mb-6">Let's Connect</h3>
+                        <h3 className="text-3xl font-bold text-white mb-6">Let&apos;s Connect</h3>
                         <p className="text-slate-400 mb-8 leading-relaxed">
-                            I'm always open to discussing new projects, creative ideas or opportunities to be part of your visions.
+                            I&apos;m always open to discussing new projects, creative ideas or opportunities to be part of your visions.
                         </p>
 
                         <div className="space-y-6">
@@ -88,7 +95,7 @@ const Contact = () => {
                                 </div>
                                 <div>
                                     <h4 className="font-semibold text-white">LinkedIn</h4>
-                                    <span>linkedin.com/in/pavan-kumar-k-bb6983267/</span>
+                                    <span>https://www.linkedin.com/in/pavan-kumar-k-bb6983267/</span>
                                 </div>
                             </a>
                         </div>
@@ -143,11 +150,23 @@ const Contact = () => {
                                 whileHover={{ scale: 1.02 }}
                                 whileTap={{ scale: 0.98 }}
                                 type="submit"
-                                className="w-full sm:w-auto px-8 py-4 bg-accent/80 backdrop-blur-md border border-accent/20 text-white font-medium rounded-lg shadow-[0_0_15px_rgba(59,130,246,0.3)] hover:bg-accent transition-all flex items-center justify-center gap-3"
+                                disabled={isSubmitting}
+                                className="w-full sm:w-auto px-8 py-4 bg-accent/80 backdrop-blur-md border border-accent/20 text-white font-medium rounded-lg shadow-[0_0_15px_rgba(59,130,246,0.3)] hover:bg-accent transition-all flex items-center justify-center gap-3 disabled:cursor-not-allowed disabled:opacity-60"
                             >
-                                <span>Send Message</span>
+                                <span>{isSubmitting ? 'Sending...' : 'Send Message'}</span>
                                 <FiSend />
                             </motion.button>
+
+                            {sendError && (
+                                <motion.div
+                                    initial={{ opacity: 0, y: 10 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    role="alert"
+                                    className="mt-6 bg-red-500/10 text-red-400 border border-red-500/30 rounded-lg p-3 text-center"
+                                >
+                                    {sendError}
+                                </motion.div>
+                            )}
 
                             {isSent && (
                                 <motion.div
